@@ -1,0 +1,15 @@
+[
+  {
+    "id": "chapter-walkthrough",
+    "name": "Chapter Walkthrough Template",
+    "mode": "express",
+    "status": "placeholder",
+    "sections": [
+      "Section 1",
+      "Section 2",
+      "Section 3",
+      "Section 4",
+      "Section 5"
+    ]
+  }
+]
