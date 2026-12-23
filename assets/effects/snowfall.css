@@ -1,0 +1,30 @@
+/* Reusable atmospheric snowfall effect. Loaded only when an asset pack requests it. */
+.pc-bg-effect-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint;
+}
+.pc-bg-effect-layer .pc-snowflake {
+  position: absolute;
+  top: -18px;
+  left: var(--pc-snow-left);
+  width: var(--pc-snow-size);
+  height: var(--pc-snow-size);
+  border-radius: 50%;
+  opacity: var(--pc-snow-opacity);
+  background: radial-gradient(circle at 34% 28%, rgba(255,255,255,.99), rgba(235,244,250,.78) 43%, rgba(215,230,240,.12) 78%);
+  box-shadow: 0 0 7px rgba(235,246,255,.28);
+  filter: blur(var(--pc-snow-blur));
+  animation: pc-snowfall-drift var(--pc-snow-duration) linear var(--pc-snow-delay) infinite;
+  will-change: transform;
+}
+@keyframes pc-snowfall-drift {
+  from { transform: translate3d(0, -4vh, 0) rotate(0deg); }
+  to { transform: translate3d(var(--pc-snow-drift), var(--pc-snow-distance), 0) rotate(240deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pc-bg-effect-layer .pc-snowflake { display: none !important; animation: none !important; }
+}
