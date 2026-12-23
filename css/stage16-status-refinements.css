@@ -1,0 +1,52 @@
+/* Stage 1.6: breathing room for the canvas ratio control and a centered save state. */
+.pc-aspect-control{
+  flex:0 1 auto;
+  min-width:0;
+  gap:9px;
+}
+.pc-aspect-control>label{
+  font-size:9px;
+  letter-spacing:.9px;
+}
+.pc-viewport-controls select{
+  width:224px;
+  max-width:min(26vw,240px);
+  min-height:36px;
+  padding:8px 11px;
+  font-size:11px;
+  line-height:1.25;
+}
+.bottom-status{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center;
+  justify-content:initial!important;
+  column-gap:12px;
+}
+.bottom-status>.status-left{
+  grid-column:1;
+  justify-self:start;
+  min-width:0;
+}
+.bottom-status>#saveStatus{
+  grid-column:2;
+  justify-self:center;
+  text-align:center;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.bottom-status>.status-right{
+  grid-column:3;
+  justify-self:end;
+  min-width:0;
+}
+@media(max-width:900px){
+  .pc-aspect-control>label{font-size:8.5px;letter-spacing:.65px;}
+  .pc-viewport-controls select{width:205px;max-width:25vw;padding:7px 9px;font-size:10.5px;}
+}
+@media(max-width:620px){
+  .pc-aspect-control{gap:5px;}
+  .pc-viewport-controls select{width:132px!important;max-width:36vw!important;min-height:33px;padding:6px 7px;font-size:10px;}
+  .bottom-status{column-gap:6px;padding:0 8px!important;font-size:9px!important;}
+  .bottom-status>#saveStatus{font-size:9px!important;}
+}

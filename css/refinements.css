@@ -1,0 +1,92 @@
+
+/* Pagecraft Tool 4.4: balanced top control rail */
+#app .topbar{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:clamp(12px,1.35vw,22px)!important;
+}
+#app .brand{
+  flex:0 0 auto!important;
+  min-width:max-content!important;
+  max-width:30%;
+  margin:0!important;
+}
+#app .brand-copy{min-width:0!important;}
+#app .brand-title-row{justify-content:flex-start!important;}
+#app .master-controls{
+  flex:1 1 auto!important;
+  min-width:0!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:clamp(8px,1vw,15px)!important;
+}
+#app .master-controls > .top-middle{
+  flex:0 0 auto!important;
+  margin:0!important;
+}
+#app .master-controls > .topbar-project-name{
+  display:block!important;
+  flex:0 1 clamp(138px,15vw,205px)!important;
+  width:clamp(138px,15vw,205px)!important;
+  min-width:125px!important;
+  max-width:220px!important;
+  margin:0!important;
+  height:40px!important;
+  padding:8px 12px!important;
+  border-radius:9px!important;
+  line-height:1.2!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+#app .master-controls > .top-actions{
+  flex:0 0 auto!important;
+  min-width:0!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:clamp(4px,.55vw,8px)!important;
+  margin:0!important;
+}
+#app .top-actions .tool-btn{min-width:58px!important;}
+#app .top-actions .tool-btn.icon-only{min-width:39px!important;width:39px!important;}
+#app .top-actions .tool-btn.primary{min-width:112px!important;}
+
+/* Give the page-name field a distinct, intentional control treatment. */
+#app .topbar-project-name{
+  font-family:var(--pc-font-ui,Inter,Arial,sans-serif)!important;
+  font-size:13px!important;
+  font-weight:650!important;
+  letter-spacing:.01em!important;
+}
+#app .topbar-project-name::placeholder{opacity:.72;}
+
+/* Guided sessions retain the page-name field while hiding canvas-only controls. */
+body.guided-studio-mode #app .master-controls > .topbar-project-name{
+  display:block!important;
+  flex:0 1 210px!important;
+}
+
+@media(max-width:1180px){
+  #app .topbar{flex-wrap:wrap!important;}
+  #app .brand{flex:0 0 auto!important;max-width:100%;}
+  #app .master-controls{flex:1 1 100%!important;width:100%!important;}
+  #app .master-controls > .topbar-project-name{flex:1 1 180px!important;width:auto!important;max-width:260px!important;}
+}
+@media(max-width:900px){
+  #app .topbar{align-items:stretch!important;flex-direction:column!important;gap:9px!important;}
+  #app .brand{width:100%!important;}
+  #app .master-controls{width:100%!important;flex-wrap:wrap!important;justify-content:space-between!important;}
+  #app .master-controls > .top-middle{order:0!important;}
+  #app .master-controls > .topbar-project-name{order:1!important;flex:1 1 160px!important;width:auto!important;max-width:none!important;}
+  #app .master-controls > .top-actions{order:2!important;flex:0 0 auto!important;}
+}
+@media(max-width:600px){
+  #app .master-controls{display:flex!important;flex-direction:row!important;align-items:center!important;flex-wrap:wrap!important;gap:7px!important;}
+  #app .master-controls > .top-middle{flex:0 0 auto!important;}
+  #app .master-controls > .topbar-project-name{order:2!important;flex:1 1 100%!important;width:100%!important;max-width:none!important;min-width:0!important;}
+  #app .master-controls > .top-actions{order:3!important;flex:1 1 100%!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;width:100%!important;}
+  #app .top-actions .tool-btn{min-width:0!important;width:100%!important;}
+}

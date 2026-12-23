@@ -1,0 +1,34 @@
+
+/* Playfair Display is the universal graceful fallback for unavailable display fonts. */
+:root{
+  --pc-font-brand:"Playfair Display","Playfair Display","Playfair Display",serif;
+  --pc-font-tagline:"Cormorant Garamond","Cormorant Garamond","Playfair Display",serif;
+  --pc-font-display:"Playfair Display","Playfair Display",Georgia,serif;
+  --pc-font-signature:"Cormorant Garamond","Cormorant Garamond","Playfair Display",serif;
+  --pc-font-blackletter:"Cinzel","Playfair Display",serif;
+}
+/* Keep the left tool rail concise: icon + label, without explanatory subcopy. */
+#elementPanel .element-card small,
+#elementPanel .tool-dropdown small{display:none!important}
+#elementPanel .element-card{min-height:54px;padding:10px 12px;gap:12px}
+#elementPanel .element-card>span:nth-child(2){min-width:0;display:flex;align-items:center}
+#elementPanel .element-card strong{font-size:14px!important;line-height:1.25!important;letter-spacing:.005em}
+#elementPanel .element-icon{width:34px;height:34px;flex-basis:34px}
+#elementPanel .tool-menu-wrap .element-card{justify-content:flex-start}
+#elementPanel .menu-chevron{margin-left:auto}
+#elementPanel .tool-dropdown button{padding:10px 11px;min-height:38px}
+#elementPanel .tool-dropdown b{font-size:13px;line-height:1.3}
+/* Background quick edit is intentionally only a choice control; the full editor lives in a modal. */
+.quick-background-choice{padding:3px 1px}
+.quick-background-label{font-size:12px;font-weight:750;letter-spacing:.025em;margin:0 0 10px;color:#4d5b52}
+.quick-background-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.quick-background-options button{min-width:0;border:1px solid #d9cdbd;border-radius:8px;padding:10px 5px;background:#fffaf2;color:#45554a;font:600 12px 'Playfair Display',serif;transition:background .14s,border-color .14s,transform .14s}
+.quick-background-options button:hover{border-color:#9d8867;background:#f5eee2;transform:translateY(-1px)}
+.quick-background-options button.active{background:#29483b;border-color:#29483b;color:#f7eddb;box-shadow:0 3px 9px rgba(35,59,46,.14)}
+.quick-expand{font-size:13px!important;padding:12px 13px!important;letter-spacing:.01em}
+.inspector-window{z-index:120!important}
+.inspector-backdrop{z-index:119!important}
+body.dark-theme .quick-background-label{color:#e5ddcc}
+body.dark-theme .quick-background-options button{background:#26332b;border-color:#49594d;color:#e6dfd1}
+body.dark-theme .quick-background-options button:hover{background:#334238;border-color:#a58a63}
+body.dark-theme .quick-background-options button.active{background:#9a7650;border-color:#c5a16c;color:#171f19}

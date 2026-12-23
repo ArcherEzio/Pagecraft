@@ -1,0 +1,184 @@
+/* Pagecraft Stage 1.9: isolate Express Mode's full topbar and add a webpage compare preview. */
+body.guided-studio-mode #app .top-middle,
+body.guided-studio-mode #app .top-actions,
+body.guided-studio-mode #app .top-actions *,
+body.guided-studio-mode #app #exportBtn,
+body.guided-studio-mode #app #undoBtn,
+body.guided-studio-mode #app #redoBtn,
+body.guided-studio-mode #app #openBtn,
+body.guided-studio-mode #app #saveBtn,
+body.guided-studio-mode #app #themeBtn{
+  display:none!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+body.guided-studio-mode #app .master-controls{
+  display:flex!important;
+  flex:1 1 auto!important;
+  width:auto!important;
+  min-width:0!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  flex-wrap:nowrap!important;
+  gap:0!important;
+}
+body.guided-studio-mode #app .guided-top-controls{
+  display:flex!important;
+  flex:1 1 auto!important;
+  width:100%!important;
+  min-width:0!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:clamp(8px,1.2vw,18px)!important;
+}
+body.guided-studio-mode #app .guided-top-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;flex-wrap:nowrap!important;gap:5px!important;min-width:0!important;}
+body.guided-studio-mode #app .topbar{flex-wrap:nowrap!important;align-items:center!important;}
+
+.pc-open-page-preview{border-color:#9d8867!important;color:#8d704a!important;background:rgba(177,139,88,.08)!important;font-weight:700!important;}
+.pc-open-page-preview:hover{background:rgba(177,139,88,.17)!important;border-color:#b18b58!important;}
+.pc-page-preview-backdrop{display:none;position:fixed;inset:0;z-index:1400;align-items:center;justify-content:center;padding:3.5vh 3.5vw;background:rgba(8,13,10,.76);backdrop-filter:blur(6px);}
+.pc-page-preview-backdrop.show{display:flex;}
+.pc-page-preview-dialog{display:flex;flex-direction:column;width:min(94vw,1640px);height:min(92dvh,1120px);min-width:0;min-height:0;overflow:hidden;border:1px solid #bda986;border-radius:16px;background:#f7f3eb;color:#313a33;box-shadow:0 28px 100px rgba(0,0,0,.48);}
+.pc-page-preview-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex:0 0 auto;padding:18px 22px 15px;border-bottom:1px solid #dfd5c5;background:linear-gradient(180deg,#fffdf8,#f5eee3);}
+.pc-page-preview-head>div{display:grid;gap:3px;}
+.pc-preview-kicker{font:800 8px/1.2 Inter,Arial,sans-serif;letter-spacing:1.6px;color:#95764e;}
+.pc-page-preview-head h2{margin:0;color:#303b34;font:600 21px/1.2 'Bodoni Moda',Georgia,serif;}
+.pc-page-preview-head p{margin:0;color:#817c70;font:10px/1.45 Inter,Arial,sans-serif;}
+.pc-preview-close{flex:0 0 32px;width:32px;height:32px;border:1px solid #d8cbb8;border-radius:7px;background:#fffaf1;color:#625844;font:22px/1 Inter,Arial,sans-serif;cursor:pointer;}
+.pc-page-preview-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;flex:1 1 auto;min-height:0;padding:13px 16px 15px;background:#e9e2d7;}
+.pc-page-preview-pane{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;border:1px solid #d4c8b7;border-radius:10px;background:#f8f6f1;box-shadow:0 3px 12px rgba(53,43,29,.08);}
+.pc-page-preview-pane-current{border-color:#b7a078;}
+.pc-page-preview-pane-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:0 0 auto;padding:9px 12px;border-bottom:1px solid #e0d8cc;background:#fffdf8;}
+.pc-page-preview-pane-head strong{font:700 10px Inter,Arial,sans-serif;color:#37443a;letter-spacing:.3px;}
+.pc-page-preview-pane-head span{font:9px Inter,Arial,sans-serif;color:#8c8679;}
+.pc-preview-viewport{position:relative;flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:10px;background-color:#e7e4dc;background-image:linear-gradient(45deg,#dedad1 25%,transparent 25%),linear-gradient(-45deg,#dedad1 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#dedad1 75%),linear-gradient(-45deg,transparent 75%,#dedad1 75%);background-size:18px 18px;background-position:0 0,0 9px,9px -9px,-9px 0;scrollbar-width:thin;}
+.pc-preview-viewport iframe{display:block;flex:0 0 auto;max-width:none;border:0;border-radius:2px;background:#fff;box-shadow:0 5px 20px rgba(26,29,24,.20);}
+.pc-page-preview-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex:0 0 auto;padding:12px 18px;border-top:1px solid #ddd2c1;background:#fffaf2;}
+.pc-page-preview-footer>span{max-width:68ch;color:#817d71;font:9px/1.45 Inter,Arial,sans-serif;}
+.pc-page-preview-footer>div{display:flex;align-items:center;gap:8px;flex:0 0 auto;}
+.pc-preview-action{min-height:34px;padding:8px 13px;border:1px solid #cbbda8;border-radius:7px;background:#fffdf8;color:#5d5c50;font:700 10px Inter,Arial,sans-serif;cursor:pointer;}
+.pc-preview-action:hover{border-color:#a68c62;background:#f8f1e5;}
+.pc-preview-apply{border-color:#405b49;background:#405b49;color:#fff9ee;}
+.pc-preview-apply:hover{border-color:#304a3b;background:#304a3b;color:#fff9ee;}
+body.dark-theme .pc-page-preview-dialog{background:#202b25;color:#ece6da;border-color:#63715f;}
+body.dark-theme .pc-page-preview-head{background:linear-gradient(180deg,#2d3a32,#243129);border-color:#465449;}
+body.dark-theme .pc-page-preview-head h2{color:#eee8dc;}
+body.dark-theme .pc-page-preview-head p,body.dark-theme .pc-page-preview-footer>span{color:#b2b3a7;}
+body.dark-theme .pc-preview-close{background:#26342c;border-color:#566452;color:#eee5d5;}
+body.dark-theme .pc-page-preview-compare{background:#18221d;}
+body.dark-theme .pc-page-preview-pane{background:#28352d;border-color:#52634f;}
+body.dark-theme .pc-page-preview-pane-head{background:#2d3b32;border-color:#52634f;}
+body.dark-theme .pc-page-preview-pane-head strong{color:#e9e3d7;}
+body.dark-theme .pc-page-preview-pane-head span{color:#abb1a2;}
+body.dark-theme .pc-preview-viewport{background-color:#1a211c;background-image:linear-gradient(45deg,#222d25 25%,transparent 25%),linear-gradient(-45deg,#222d25 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#222d25 75%),linear-gradient(-45deg,transparent 75%,#222d25 75%);}
+body.dark-theme .pc-page-preview-footer{background:#26332b;border-color:#465449;}
+body.dark-theme .pc-preview-action{background:#2e3c32;border-color:#586650;color:#e9e2d6;}
+body.dark-theme .pc-preview-apply{background:#66836b;border-color:#78957d;color:#fff;}
+@media(max-width:760px){
+  .pc-page-preview-backdrop{padding:2vh 2vw;}
+  .pc-page-preview-dialog{width:96vw;height:96dvh;border-radius:11px;}
+  .pc-page-preview-head{padding:13px 14px 11px;}
+  .pc-page-preview-head h2{font-size:18px;}
+  .pc-page-preview-compare{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:8px;padding:8px;}
+  .pc-page-preview-footer{align-items:flex-start;flex-direction:column;padding:10px 12px;}
+  .pc-page-preview-footer>span{max-width:none;}
+  .pc-page-preview-footer>div{width:100%;justify-content:flex-end;}
+}
+@media(max-width:600px){body.guided-studio-mode #app .topbar{gap:8px!important;}body.guided-studio-mode #app .brand{min-width:auto!important;flex:0 0 auto!important;}body.guided-studio-mode #app .guided-top-controls{flex-wrap:wrap!important;gap:6px!important;}body.guided-studio-mode #app .guided-top-actions{gap:3px!important;}}
+@media(min-width:761px) and (max-width:1180px){
+  body.guided-studio-mode #app .topbar{flex-direction:row!important;align-items:center!important;}
+  body.guided-studio-mode #app .brand{flex:0 0 150px!important;min-width:150px!important;}
+  body.guided-studio-mode #app .master-controls{flex:1 1 auto!important;width:auto!important;}
+  body.guided-studio-mode #app .guided-top-controls{gap:7px!important;}
+  body.guided-studio-mode #app .guided-view-btn{padding:8px 9px!important;font-size:9px!important;}
+  body.guided-studio-mode #app .guided-top-actions{gap:3px!important;}
+  body.guided-studio-mode #app .guided-top-actions .tool-btn{padding:7px 7px!important;font-size:9px!important;}
+}
+.pc-preview-undo:disabled{opacity:.38;cursor:not-allowed;}
+
+/* Keep the Express header inside the frame on narrow screens. */
+@media(max-width:760px){
+  body.guided-studio-mode #app .topbar{
+    height:auto!important;
+    min-height:0!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    justify-content:flex-start!important;
+    gap:8px!important;
+    padding:10px 12px!important;
+    overflow:visible!important;
+  }
+  body.guided-studio-mode #app .brand{
+    width:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+    flex:0 0 auto!important;
+  }
+  body.guided-studio-mode #app .master-controls{
+    display:flex!important;
+    width:100%!important;
+    min-width:0!important;
+    flex:0 0 auto!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    justify-content:flex-start!important;
+    flex-wrap:nowrap!important;
+    gap:8px!important;
+  }
+  body.guided-studio-mode #app .guided-top-controls{
+    display:flex!important;
+    width:100%!important;
+    min-width:0!important;
+    flex:0 0 auto!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    justify-content:flex-start!important;
+    flex-wrap:nowrap!important;
+    gap:8px!important;
+  }
+  body.guided-studio-mode #app .guided-view-toggle{
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    width:100%!important;
+    min-width:0!important;
+    box-sizing:border-box!important;
+    gap:3px!important;
+  }
+  body.guided-studio-mode #app .guided-view-btn{
+    min-width:0!important;
+    width:100%!important;
+    justify-content:center!important;
+    padding:8px 3px!important;
+    font-size:9px!important;
+    white-space:nowrap!important;
+  }
+  body.guided-studio-mode #app .guided-top-actions{
+    display:flex!important;
+    width:100%!important;
+    min-width:0!important;
+    flex:0 0 auto!important;
+    flex-wrap:wrap!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:5px!important;
+  }
+  body.guided-studio-mode #app .guided-top-actions .tool-btn{
+    flex:1 1 76px!important;
+    min-width:0!important;
+    width:auto!important;
+    justify-content:center!important;
+    padding:7px 6px!important;
+    font-size:9px!important;
+    white-space:nowrap!important;
+  }
+  body.guided-studio-mode #app #guidedSaveTemplateBtn{flex:2 1 120px!important;}
+  body.guided-studio-mode #app .master-controls > .topbar-project-name{
+    display:block!important;
+    order:2!important;
+    width:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+    flex:0 0 auto!important;
+    margin:0!important;
+  }
+}

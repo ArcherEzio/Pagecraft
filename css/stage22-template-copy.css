@@ -1,0 +1,85 @@
+/* Pagecraft 2.2: editable template copy fields in Express Mode Content Form. */
+.guide-template-copy-card{
+  margin:0 0 22px;
+  padding:17px 18px 18px;
+  border:1px solid #e8e3d9;
+  border-radius:10px;
+  background:#fffefa;
+  box-shadow:0 4px 16px #4e46350a;
+}
+.guide-template-copy-heading{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:14px;
+}
+.guide-template-copy-heading h2{
+  margin:3px 0 0;
+  color:var(--ink,#303630);
+  font:500 20px 'Cormorant Garamond',Georgia,serif;
+}
+.guide-template-copy-heading p{
+  max-width:360px;
+  margin:0;
+  color:#88877d;
+  font-size:10px;
+  line-height:1.5;
+}
+.guide-template-copy-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
+.guide-template-copy-grid label{
+  display:grid;
+  gap:6px;
+  min-width:0;
+  color:#777a70;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.35px;
+  text-transform:uppercase;
+}
+.guide-template-copy-grid input{
+  width:100%;
+  min-width:0;
+  min-height:36px;
+  padding:8px 10px;
+  border:1px solid #e4ddd2;
+  border-radius:6px;
+  background:#fff;
+  color:#39443d;
+  font:400 12px Inter,Arial,sans-serif;
+  letter-spacing:0;
+  text-transform:none;
+}
+.guide-template-copy-grid input:focus{
+  outline:2px solid color-mix(in srgb,#0e6b62 22%,transparent);
+  border-color:#0e6b62;
+}
+body:not(.dark-theme).guided-studio-mode .guide-template-copy-card{
+  background:#fff!important;
+  border-color:#d5e2dd!important;
+}
+body.dark-theme.guided-studio-mode .guide-template-copy-card{
+  background:#2b3834!important;
+  border-color:#4b625b!important;
+  box-shadow:0 5px 16px rgba(0,0,0,.14)!important;
+}
+body.dark-theme.guided-studio-mode .guide-template-copy-heading h2{color:#edf4f1}
+body.dark-theme.guided-studio-mode .guide-template-copy-heading p{color:#a8b8b1}
+body.dark-theme.guided-studio-mode .guide-template-copy-grid label{color:#b7c7c0}
+body.dark-theme.guided-studio-mode .guide-template-copy-grid input{
+  background:#202c28;
+  color:#edf4f1;
+  border-color:#4c625b;
+}
+@media(max-width:900px){
+  .guide-template-copy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .guide-template-copy-card{padding:14px}
+  .guide-template-copy-heading{align-items:flex-start;flex-direction:column;gap:5px}
+  .guide-template-copy-grid{grid-template-columns:1fr}
+}

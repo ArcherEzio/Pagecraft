@@ -1,0 +1,105 @@
+
+/* Pagecraft 3.7: expressive wordmark, signature tagline, and a larger working interface. */
+:root{
+  --pc-font-brand:"Playfair Display","Playfair Display","Playfair Display","Playfair Display",serif;
+  --pc-font-tagline:"Cormorant Garamond","Cormorant Garamond","Cormorant Garamond","Playfair Display",serif;
+}
+
+/* Remove the old monogram footprint and let the name lead the brand. */
+.brand{gap:0!important;min-width:0!important}
+.brand-copy{gap:2px!important;min-width:0}
+.brand-name,#welcomeBrandName{
+  display:inline-block!important;
+  font-family:var(--pc-font-brand)!important;
+  font-size:clamp(25px,2.25vw,33px)!important;
+  line-height:1.05!important;
+  font-weight:400!important;
+  letter-spacing:.015em!important;
+  text-transform:none!important;
+}
+.brand-sub,#welcomeBrandTagline{
+  display:block!important;
+  font-family:var(--pc-font-tagline)!important;
+  font-size:clamp(14px,1.2vw,17px)!important;
+  line-height:1.15!important;
+  font-weight:400!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+  font-variant:normal!important;
+}
+.brand-title-row{gap:8px!important;align-items:center}
+.brand-version{font-size:11px!important;min-width:34px!important}
+.welcome-brand{gap:0!important}
+
+/* A measured size increase across the tool chrome, forms, labels and helper text. */
+body{font-size:15px!important}
+#app button,.welcome-screen button,.guide-studio button{font-size:14px}
+#app input,#app select,#app textarea,
+.welcome-screen input,.welcome-screen select,.welcome-screen textarea,
+.guide-studio input,.guide-studio select,.guide-studio textarea{font-size:15px}
+#app label,.welcome-screen label,.guide-studio label{font-size:14px}
+#app small,.welcome-screen small,.guide-studio small{font-size:12px}
+.panel-kicker,.section-title,.guide-overline,.guided-save-status,
+.guide-chapter-rail .guide-rail-heading h2,.guide-style-rail h2,
+.welcome-kicker,.template-library-head strong{font-size:14px!important}
+.element-card strong,.welcome-choice strong,.guide-section-title,
+.guide-form-heading,.guide-workspace-heading h1,.guide-tester-toolbar h1{font-size:16px!important}
+.element-card small,.welcome-choice small,.hint,.guide-workspace-heading p,
+.guide-style-rail p,.guide-tester-toolbar p,.project-row small{font-size:13px!important;line-height:1.45}
+.field label,.property-label,.form-label,.guide-form-label{font-size:14px!important}
+.field input,.field select,.field textarea{font-size:15px!important;min-height:38px}
+.tool-btn,.device-btn,.guided-view-btn,.small-btn{font-size:14px!important}
+.tool-btn .ico,.tool-btn .word{font-size:inherit}
+
+/* The light-mode topbar is a dark-green anchor. Keep every text-bearing control readable. */
+body:not(.dark-theme) .topbar{
+  color:#f7f1e7!important;
+  background:linear-gradient(180deg,#35413b 0%,#26322d 100%)!important;
+}
+body:not(.dark-theme) .topbar .brand-name,
+body:not(.dark-theme) .topbar .project-name,
+body:not(.dark-theme) .topbar .tool-btn,
+body:not(.dark-theme) .topbar .device-btn,
+body:not(.dark-theme) .topbar .guided-view-btn:not(.active),
+body:not(.dark-theme) .topbar .guided-save-status,
+body:not(.dark-theme) .topbar .ico,
+body:not(.dark-theme) .topbar .word{
+  color:#fff8ed!important;
+}
+/* Brand font family and signature sizing must beat the older Pagecraft 3.5 overrides. */
+#app .topbar .brand-name{font-family:var(--pc-font-brand)!important}
+#app .topbar .brand-sub{font-family:var(--pc-font-tagline)!important;font-size:15px!important;line-height:1.15!important;letter-spacing:0!important}
+body:not(.dark-theme) .topbar .brand-sub{color:#f0c49b!important}
+body:not(.dark-theme) .topbar .brand-version{
+  color:#24342d!important;background:#d1e8e2!important;border-color:#8fb9aa!important;
+}
+body:not(.dark-theme) .topbar .project-name{
+  background:#202a26!important;color:#fff8ed!important;border:1px solid #718078!important;
+}
+body:not(.dark-theme) .topbar .project-name::placeholder{color:#d7ddd5!important;opacity:1}
+body:not(.dark-theme) .topbar .tool-btn,
+body:not(.dark-theme) .topbar .device-btn{
+  color:#fff8ed!important;border-color:#718078!important;
+}
+body:not(.dark-theme) .topbar .guided-view-toggle,
+body:not(.dark-theme) .topbar .top-middle{background:#202a26!important;border-color:#718078!important}
+body:not(.dark-theme) .topbar .guided-view-btn.active,
+body:not(.dark-theme) .topbar .device-btn.active{
+  color:#20312d!important;background:#d1e8e2!important;
+}
+body:not(.dark-theme) .topbar .tool-btn.primary{
+  color:#fff!important;background:#116466!important;border-color:#7cb4a7!important;
+}
+body:not(.dark-theme) .topbar .theme-toggle{color:#f0c49b!important}
+
+/* Keep the full wordmark visible on narrower screens now that the P badge is gone. */
+@media(max-width:760px){
+  .brand{min-width:0!important;gap:0!important}
+  #app .topbar .brand-name{display:inline-block!important;font-family:var(--pc-font-brand)!important;font-size:23px!important}
+  #app .topbar .brand-sub{display:block!important;font-family:var(--pc-font-tagline)!important;font-size:13px!important;max-width:175px}
+  .brand-copy{max-width:205px}
+  .brand-title-row{gap:6px!important}
+  .brand-version{font-size:10px!important;min-width:30px!important;height:18px!important}
+  .project-name{width:96px!important;font-size:13px!important}
+  .topbar{column-gap:7px!important}
+}

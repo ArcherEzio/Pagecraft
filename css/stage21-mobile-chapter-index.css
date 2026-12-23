@@ -1,0 +1,178 @@
+/* Pagecraft 2.1: mobile chapter index drawer and phone-sized preview behaviour. */
+.guide-mobile-index-bar,
+.guide-mobile-index-toggle,
+.guide-mobile-index-backdrop { display: none; }
+.guide-index-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.guide-index-close { display: none; }
+
+/* The tester simulates a 390px phone inside a desktop-sized application window.
+   These rules deliberately use the phone frame class, not the outer viewport. */
+#guideTesterFrame.mobile-frame {
+  position: relative !important;
+  overflow: hidden !important;
+}
+#guideTesterFrame.mobile-frame .guide-site {
+  position: relative;
+  padding: 0;
+  min-height: 100%;
+}
+#guideTesterFrame.mobile-frame .guide-mobile-index-bar {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 1110;
+  height: 0;
+  overflow: visible;
+}
+#guideTesterFrame.mobile-frame .guide-mobile-index-toggle {
+  display: inline-flex;
+  position: relative;
+  top: 10px;
+  left: 10px;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 7px 11px;
+  border: 1px solid var(--g-line);
+  border-radius: 999px;
+  background: var(--g-paper);
+  color: var(--g-ink);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .13);
+  font: 700 9px Inter, Arial, sans-serif;
+  cursor: pointer;
+}
+#guideTesterFrame.mobile-frame .guide-mobile-index-toggle:focus-visible,
+#guideTesterFrame.mobile-frame .guide-index-close:focus-visible,
+#guideTesterFrame.mobile-frame .guide-index a:focus-visible {
+  outline: 2px solid var(--g-accent);
+  outline-offset: 3px;
+}
+#guideTesterFrame.mobile-frame .guide-mobile-index-backdrop {
+  display: none;
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: min(760px, 100vh);
+  margin-bottom: calc(-1 * min(760px, 100vh));
+  padding: 0;
+  border: 0;
+  background: rgba(18, 22, 19, .42);
+  z-index: 1100;
+  cursor: pointer;
+}
+#guideTesterFrame.mobile-frame .guide-site.guide-index-open .guide-mobile-index-backdrop {
+  display: block;
+}
+#guideTesterFrame.mobile-frame .guide-site.guide-index-open .guide-mobile-index-toggle {
+  visibility: hidden;
+}
+#guideTesterFrame.mobile-frame .guide-site .guide-layout-body {
+  display: block !important;
+  min-height: 0;
+}
+#guideTesterFrame.mobile-frame .guide-site .guide-index {
+  position: sticky !important;
+  top: 0 !important;
+  width: min(82%, 310px) !important;
+  height: min(760px, 100vh) !important;
+  max-height: min(760px, 100vh) !important;
+  margin: 0 0 calc(-1 * min(760px, 100vh)) !important;
+  padding: 20px 16px 26px !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  background: var(--g-paper) !important;
+  border: 0 !important;
+  border-right: 1px solid var(--g-line) !important;
+  border-radius: 0 13px 13px 0 !important;
+  box-shadow: 12px 0 32px rgba(0, 0, 0, .18) !important;
+  transform: translateX(-106%);
+  visibility: hidden;
+  transition: transform .22s ease, visibility .22s ease;
+  z-index: 1102 !important;
+  display: block !important;
+}
+#guideTesterFrame.mobile-frame .guide-site.guide-index-open .guide-index {
+  transform: translateX(0);
+  visibility: visible;
+}
+#guideTesterFrame.mobile-frame .guide-site .guide-index-head {
+  padding-bottom: 12px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--g-line);
+}
+#guideTesterFrame.mobile-frame .guide-site .guide-index h2 {
+  margin: 0;
+  font-size: 10px;
+}
+#guideTesterFrame.mobile-frame .guide-site .guide-index-close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 29px;
+  width: 29px;
+  height: 29px;
+  border: 1px solid var(--g-line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--g-ink);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+#guideTesterFrame.mobile-frame .guide-site .guide-index a {
+  display: flex;
+  padding: 10px 6px;
+  margin: 0;
+  border-bottom: 1px solid var(--g-line);
+  font-size: 13px;
+}
+#guideTesterFrame.mobile-frame .guide-site .guide-chapters {
+  width: 100% !important;
+  max-width: none !important;
+  padding: 3rem 18px 4rem !important;
+}
+#guideTesterFrame.mobile-frame .guide-site .guide-site-header {
+  margin-bottom: 2rem;
+}
+#guideTesterFrame.mobile-frame .guide-site .guide-chapter {
+  scroll-margin-top: 58px;
+}
+#guideTesterFrame.mobile-frame .guide-site .guide-site-header h1 {
+  font-size: clamp(26px, 8vw, 34px);
+}
+#guideTesterFrame.mobile-frame .guide-site.guide-layout-cards .guide-chapter-grid {
+  display: block;
+}
+#guideTesterFrame.mobile-frame .guide-site.guide-layout-cards .guide-chapter {
+  margin-bottom: 18px;
+}
+
+/* Keep Explore Further available in the phone tester, with a portrait modal. */
+#guideTesterFrame.mobile-frame .guide-site .guide-explore-overlay {
+  position: sticky !important;
+  top: 0 !important;
+  left: auto !important;
+  width: 100% !important;
+  height: min(760px, 90vh) !important;
+  margin: 0 0 calc(-1 * min(760px, 90vh)) !important;
+  padding: 8px !important;
+  z-index: 1120 !important;
+}
+#guideTesterFrame.mobile-frame .guide-site .guide-explore-window,
+#guideTesterFrame.mobile-frame .guide-site .guide-explore-window.window-narrow,
+#guideTesterFrame.mobile-frame .guide-site .guide-explore-window.window-standard,
+#guideTesterFrame.mobile-frame .guide-site .guide-explore-window.window-wide {
+  width: min(90%, 340px) !important;
+  height: auto !important;
+  aspect-ratio: 3 / 4;
+  max-height: 78% !important;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px;
+  border-radius: 11px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #guideTesterFrame.mobile-frame .guide-site .guide-index {
+    transition: none;
+  }
+}

@@ -1,0 +1,47 @@
+/* Pagecraft Stage 1.8: Express Mode isolation, colour families and visibility preview. */
+/* architecture.css marks .workspace display:grid!important; this more-specific rule
+   must also be important or the canvas workspace leaks into Express Mode. */
+body.guided-studio-mode #workspace{display:none!important;visibility:hidden!important;pointer-events:none!important;}
+body.guided-studio-mode #guidedStudio{display:flex!important;visibility:visible!important;pointer-events:auto!important;}
+body.guided-studio-mode #guideContentView.active,
+body.guided-studio-mode #guideStyleView.active,
+body.guided-studio-mode #guideTesterView.active{display:flex!important;}
+body.guided-studio-mode .guided-view[hidden]{display:none!important;}
+
+.pc-color-entry{display:grid!important;grid-template-columns:minmax(0,1fr);gap:6px!important;}
+.pc-color-palette-selects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;min-width:0;}
+.pc-color-palette-selects select{width:100%;min-width:0;max-width:100%;height:30px;padding:5px 7px;border:1px solid var(--line,#d9d1c4);border-radius:5px;background:var(--field,#fff);color:var(--text,#363b35);font:10px Inter,Arial,sans-serif;}
+.pc-color-code-row{display:flex;align-items:center;gap:8px;min-width:0;}
+.pc-color-code-row .pc-color-swatch{flex:0 0 26px;width:26px;height:26px;border-radius:4px;}
+.pc-color-code-row .pc-hex-input{min-width:0;width:100%;}
+.pc-color-palette-selects select:focus-visible{outline:2px solid #b18b58;outline-offset:1px;}
+body.dark-theme .pc-color-palette-selects select{background:#1b2720;border-color:#4b5b4e;color:#e9e2d6;}
+.guide-style-view .pc-color-entry{max-width:420px!important;}
+
+.pc-visibility-panel{grid-column:1/-1;min-width:0;padding:14px 15px;border:1px solid var(--line,#ded6c9);border-radius:10px;background:var(--panel,#fffaf3);color:var(--text,#363b35);}
+.pc-visibility-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px;}
+.pc-visibility-head>div{display:grid;gap:4px;}
+.pc-visibility-head strong{font-size:12px;font-weight:750;}
+.pc-visibility-head small,.pc-visibility-footer>span{font-size:10px;line-height:1.4;color:var(--muted,#898579);}
+.pc-visibility-draft-tag{flex:0 0 auto;font-size:8px;letter-spacing:.8px;font-weight:800;color:#8c7453;padding:5px 7px;border:1px solid #cbb995;border-radius:4px;}
+.pc-visibility-devices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.pc-visibility-device{display:flex;align-items:center;gap:10px;min-width:0;padding:10px;border:1px solid var(--line,#ded6c9);border-radius:8px;background:var(--field,#fff);color:inherit;text-align:left;cursor:pointer;}
+.pc-visibility-device:hover{border-color:#b18b58;}
+.pc-vis-mini-frame{position:relative;display:block;flex:0 0 68px;width:68px;height:43px;border:1px solid #a9a99e;border-radius:3px;background:#f5f3ec;overflow:hidden;}
+.pc-vis-mini-header{position:absolute;left:5px;right:5px;top:5px;height:4px;background:#d7d2c6;}
+.pc-vis-mini-element{position:absolute;left:12px;right:12px;top:16px;height:11px;border:1px solid #62816d;background:#b9d1bf;border-radius:2px;transition:opacity .12s;}
+.pc-vis-mini-element.is-hidden{opacity:.12;border-style:dashed;background:transparent;}
+.pc-vis-mini-lines{position:absolute;left:12px;right:19px;bottom:5px;height:3px;background:#dedbd2;box-shadow:0 -5px 0 #e7e4dc;}
+.pc-vis-device-copy{display:grid;gap:4px;min-width:0;}
+.pc-vis-device-copy strong{font-size:10px;}
+.pc-vis-device-copy small{font-size:9px;color:var(--muted,#898579);}
+.pc-vis-state-mark{margin-left:auto;color:#65856d;font-size:14px;}
+.pc-visibility-device.is-hidden .pc-vis-state-mark{color:#a36d62;}
+.pc-visibility-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line,#ded6c9);}
+.pc-visibility-footer>div{display:flex;gap:7px;}
+.pc-visibility-footer button{min-width:62px;}
+.pc-visibility-footer button:disabled{opacity:.38;cursor:not-allowed;}
+body.dark-theme .pc-visibility-panel{background:#26332b;border-color:#46564a;color:#eee7da;}
+body.dark-theme .pc-visibility-device{background:#1b2720;border-color:#46564a;color:#eee7da;}
+body.dark-theme .pc-visibility-footer{border-top-color:#46564a;}
+@media(max-width:680px){.pc-visibility-devices{grid-template-columns:1fr;}.pc-visibility-footer{align-items:flex-start;flex-direction:column;}.pc-color-palette-selects select{font-size:9px;padding:5px 4px;}}

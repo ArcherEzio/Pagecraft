@@ -1,0 +1,14 @@
+
+:root{
+ --pc-font-ui:Inter,"Playfair Display",Arial,sans-serif;
+ --pc-font-brand:"Playfair Display",Georgia,serif;
+ --pc-font-tagline:"Cormorant Garamond",Georgia,serif;
+ --pc-font-display:"Playfair Display",Georgia,serif;
+ --pc-font-signature:"Cormorant Garamond",Georgia,serif;
+ --pc-font-blackletter:Cinzel,"Playfair Display",serif;
+}
+#app .brand-copy{min-width:0!important;gap:0!important}
+#app .brand-title-row{gap:0!important}
+#app .topbar .brand-name{font-family:var(--pc-font-brand)!important}
+#welcomeBrandName{font-family:var(--pc-font-brand)!important}
+.welcome-kicker{font-family:var(--pc-font-display)!important;text-transform:none!important;letter-spacing:.08em!important;font-size:11px!important;font-weight:700!important}

@@ -1,0 +1,21 @@
+/* Local file-system workspace controls */
+.pc-local-workspace-button{white-space:nowrap}
+.pc-local-workspace-card{display:flex;align-items:center;justify-content:space-between;gap:18px;max-width:900px;margin:22px auto 26px;padding:17px 20px;border:1px solid rgba(177,139,88,.38);background:rgba(255,255,255,.035);text-align:left}
+.pc-local-workspace-card-copy{display:grid;gap:5px;min-width:0}
+.pc-local-workspace-card-copy strong{font:600 14px Cinzel,serif;color:var(--text,#eee)}
+.pc-local-workspace-card-copy small{font:12px/1.5 Inter,Arial,sans-serif;color:var(--muted,#999);overflow-wrap:anywhere}
+.pc-local-workspace-card button,.pc-local-workspace-actions button{flex:0 0 auto;border:1px solid rgba(177,139,88,.65);background:transparent;color:inherit;padding:10px 14px;font:600 10px Inter,Arial,sans-serif;letter-spacing:.04em;cursor:pointer}
+.pc-local-workspace-card button:hover,.pc-local-workspace-actions button:hover{background:rgba(177,139,88,.13)}
+.pc-local-workspace-overlay{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:22px;background:rgba(8,10,9,.76);backdrop-filter:blur(7px)}
+.pc-local-workspace-overlay[hidden]{display:none}
+.pc-local-workspace-dialog{position:relative;width:min(620px,94vw);max-height:88dvh;overflow:auto;padding:34px 36px 30px;border:1px solid rgba(177,139,88,.52);background:#211f1b;color:#eee9df;box-shadow:0 24px 90px #0009}
+.pc-local-workspace-close{position:absolute;right:16px;top:14px;border:0;background:transparent;color:inherit;font:28px/1 Georgia,serif;cursor:pointer}
+.pc-local-workspace-dialog h2{margin:9px 0 12px;font:500 clamp(23px,4vw,32px) Cinzel,serif}
+.pc-local-workspace-description,.pc-local-workspace-footnote{font:13px/1.65 Inter,Arial,sans-serif;color:#c1b9aa}
+.pc-local-workspace-status{margin:22px 0 16px;padding:13px 14px;border:1px solid #625744;background:#2b2923;font:12px/1.55 Inter,Arial,sans-serif;overflow-wrap:anywhere}
+.pc-local-workspace-status[data-kind="connected"]{border-color:#66866b}
+.pc-local-workspace-status[data-kind="missing"],.pc-local-workspace-status[data-kind="permission"],.pc-local-workspace-status[data-kind="error"]{border-color:#a56c56}
+.pc-local-workspace-actions{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 20px}
+.pc-local-workspace-actions button.pc-local-workspace-primary{background:#b18b58;border-color:#b18b58;color:#191713}
+.pc-local-workspace-footnote{margin:0;padding-top:14px;border-top:1px solid #484239;font-size:11px}
+@media(max-width:640px){.pc-local-workspace-card{align-items:flex-start;flex-direction:column;margin:18px 14px;padding:14px}.pc-local-workspace-card button{width:100%}.pc-local-workspace-dialog{padding:30px 20px 22px}.pc-local-workspace-actions{display:grid}.pc-local-workspace-actions button{width:100%}}
