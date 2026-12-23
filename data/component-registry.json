@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "status": "provisional",
+  "layers": [
+    {
+      "id": "background",
+      "label": "Background",
+      "role": "ultimate page surface",
+      "singleton": true
+    },
+    {
+      "id": "decorative",
+      "label": "Decorative",
+      "role": "transparent vector embellishments"
+    },
+    {
+      "id": "plates",
+      "label": "Plates",
+      "role": "optional visual surfaces"
+    },
+    {
+      "id": "content",
+      "label": "Content",
+      "children": [
+        "text",
+        "media",
+        "links"
+      ]
+    }
+  ],
+  "addToPage": [
+    {
+      "id": "background",
+      "label": "Background"
+    },
+    {
+      "id": "plate",
+      "label": "Plates"
+    },
+    {
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "id": "media",
+      "label": "Media"
+    },
+    {
+      "id": "links",
+      "label": "Links"
+    }
+  ]
+}
