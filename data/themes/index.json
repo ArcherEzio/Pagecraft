@@ -1,0 +1,52 @@
+[
+  {
+    "id": "editorial-ivory",
+    "name": "Editorial Ivory",
+    "status": "placeholder",
+    "tokens": {
+      "background": "#f1e8d9",
+      "ink": "#2c3531",
+      "accent": "#116466"
+    }
+  },
+  {
+    "id": "academic-classic",
+    "name": "Academic Classic",
+    "status": "placeholder",
+    "tokens": {
+      "background": "#f5f1e8",
+      "ink": "#30332f",
+      "accent": "#9a7950"
+    }
+  },
+  {
+    "id": "contemporary-teal",
+    "name": "Contemporary Teal",
+    "status": "placeholder",
+    "tokens": {
+      "background": "#e5ece7",
+      "ink": "#293630",
+      "accent": "#116466"
+    }
+  },
+  {
+    "id": "botanical-journal",
+    "name": "Botanical Journal",
+    "status": "placeholder",
+    "tokens": {
+      "background": "#e4e9dd",
+      "ink": "#2c3b32",
+      "accent": "#6e806a"
+    }
+  },
+  {
+    "id": "nocturne",
+    "name": "Nocturne",
+    "status": "placeholder",
+    "tokens": {
+      "background": "#25322f",
+      "ink": "#e7e1d2",
+      "accent": "#b18b58"
+    }
+  }
+]
