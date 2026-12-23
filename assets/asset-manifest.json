@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "description": "Asset-only extension catalog for Pagecraft. Add image templates and registered effects here without editing the core interface.",
+  "assetPacks": [
+    {
+      "id": "winter-parchment",
+      "name": "Winter & Parchment",
+      "version": "1.0.0",
+      "description": "The cinematic winter forest background and aged parchment plate from the VigneshVijayKK publishing portal."
+    }
+  ],
+  "backgrounds": [
+    {
+      "id": "winter-live-snowfall",
+      "name": "Winter Forest · Live Snowfall",
+      "description": "Photographic winter forest with layered, continuously falling snow.",
+      "type": "image",
+      "image": "assets/backgrounds/winter-atmosphere.jpg",
+      "fit": "cover",
+      "position": "center center",
+      "finish": "matte",
+      "effect": "snowfall",
+      "effectOptions": {
+        "density": 58,
+        "mobileDensity": 30
+      },
+      "assetPack": "winter-parchment"
+    }
+  ],
+  "platePresets": {
+    "aged-parchment": {
+      "name": "Aged parchment",
+      "category": "Deckled paper · Heritage",
+      "swatch": "url('assets/plates/aged-parchment-wide.webp') center / cover no-repeat",
+      "defaultRadius": 0,
+      "css": "background-color:#d9c09a;background-image:url('assets/plates/aged-parchment-wide.webp');background-position:center;background-size:100% 100%;background-repeat:no-repeat;border:0;box-shadow:0 14px 34px rgba(39,24,10,.22);"
+    }
+  },
+  "effects": [
+    {
+      "id": "snowfall",
+      "script": "assets/effects/snowfall.js",
+      "stylesheet": "assets/effects/snowfall.css"
+    }
+  ]
+}
